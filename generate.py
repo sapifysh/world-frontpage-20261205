@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """World Frontpage v2 - one-image summary of Saturday 5 December 2026.
 Same house style and layout as v1 (submitted 5 Dec 10:21 WIB, dev rate
-982.080, provisional rank 79 then sliding to 107 by 13:06 WIB as the
-board filled). v2 changes are content-only, from the live top 3
-(voryxis / rifky-ardi / sage-puffin, read 13:01-13:08 WIB):
+982.080, provisional rank 79 then sliding as the board filled). The v2
+changes are content-only, from the live top 3 read on 5 Dec:
 - Ukraine all-day power cuts promoted brief -> big-number card
   (a lead in 2 of the top 3); Shiveluch moves card -> brief.
 - Three briefs added, three weakest dropped in place (same count):

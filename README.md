@@ -11,13 +11,19 @@ Entry for the make.fun bounty **"Sum up 5 December's world news in one image"**
   `/output/entry.png` (standard library only, no network, deterministic:
   two runs write identical bytes).
 - `frontpage.png` — the image itself: a one-page broadsheet, 1024×1024,
-  summing up the world news of Saturday 5 December 2026 — 55 stories
-  (3 drawn lead scenes, 5 big-number cards, 47 in brief), every story
-  sourced, a stat strip (55 stories · 10 regions · 30 sources · 14 fields),
-  a UTC timeline of the day, a world map with the day's story locations,
-  and a date-check box separating 5 December's news from earlier events.
+  summing up the world news of Saturday 5 December 2026 in the paper's
+  house style — 55 stories (3 pictured leads, 5 big-number cards, 47 in
+  brief) from 10 regions and 27 named sources, a six-part UTC timeline
+  of the day, a world map with the lead stories' locations, and a
+  date-check box separating 5 December's news from earlier events.
 - `generate.py` — the program that drew `frontpage.png` (Python + Pillow).
 
-v2 of this entry keeps v1's layout and leads; the content was strengthened
-against the live leaderboard (Ukraine's all-day power cuts promoted to a
-big-number card; Delhi summit, Azov plant and Pokrovsk briefs added).
+## Run
+
+```sh
+python3 main.py   # writes /output/entry.png
+```
+
+## License
+
+MIT — see `LICENSE`.

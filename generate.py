@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
-"""World Frontpage v2 - one-image summary of Saturday 5 December 2026.
-Same house style and layout as v1 (submitted 5 Dec 10:21 WIB, dev rate
-982.080, provisional rank 79 then sliding as the board filled). The v2
-changes are content-only, from the live top 3 read on 5 Dec:
-- Ukraine all-day power cuts promoted brief -> big-number card
-  (a lead in 2 of the top 3); Shiveluch moves card -> brief.
-- Three briefs added, three weakest dropped in place (same count):
-  Putin-Modi Delhi summit deals; Ukraine's overnight strike on the
-  Nevinnomyssk Azot plant; Kyiv holding north Pokrovsk.
-- DATE CHECK gains: Bitcoin under $50,000 was 4 Dec.
-Kept out on date discipline: Sarov blast (3 Dec), RBI hike (4 Dec),
-US jobs -6,000 (4 Dec), Nvidia/Huang hearing (3 Dec).
-PIL only, deterministic. Counts in the masthead are counted from the
-story data below.
+"""World Frontpage - one-image summary of Saturday 5 December 2026.
+Drawn in the paper's house style (the 3 December frontpage): cream paper,
+red serif masthead, stat boxes, six-part UTC timeline, three pictured
+leads, five big-number cards, a pinned world map, a date-check box and
+47 numbered briefs. PIL only, deterministic.
+Counts in the masthead are counted from the story data below.
 """
 from PIL import Image, ImageDraw, ImageFont
 import math, os
@@ -83,8 +75,8 @@ LEADS = [
 MEDS = [
     ("500", "First Gaza force troops within 60 days",
      "Its commander said a first 500 soldiers - Morocco, Kosovo, Albania - could arrive within 60 days.", "Reuters · AP"),
-    ("ALL-DAY", "Ukraine enforces all-day power cuts",
-     "Strikes left tens of thousands without power or heat in Kherson and Odesa.", "Ukrenergo"),
+    ("10 KM", "Shiveluch volcano hurls ash 10 km high",
+     "The Kamchatka stratovolcano erupted after months of tremors, sending an ash column 10 km above sea level.", "Times Now"),
     ("19:00 UTC", "Supreme Court clears Fort Hood execution",
      "Nidal Hasan faces a firing squad at 19:00 UTC tonight - the first US military execution since 1961.", "AP · Reuters"),
     ("6 DAYS", "SpiceJet halts scheduled flights for six days",
@@ -112,7 +104,7 @@ BRIEFS = [
     "Hong Kong: Abby Choi's killers convicted and given life (BBC)",
     "Hong Kong: Joshua Wong appeals his 10-year sentence (Jagran Josh)",
     "Seoul: court cuts ex-president Yoon's term to 23 years (AFP)",
-    "Delhi: Putin and Modi sign summit deals (Economic Times)",
+    "New York: the UN chief race is deadlocked; the Latin bloc presses (Reuters)",
     "India: four cheetah cubs born at Kuno; the count reaches 66 (Jagran Josh)",
     "Punjab: Amarinder Singh quits the BJP, returns to Congress (HT)",
     "Delhi: Rajya Sabha passes delimitation bill, 177 for (Jagran Josh)",
@@ -135,17 +127,17 @@ BRIEFS = [
     "Caracas: Gonzalez returns from exile to cheering crowds (BBC)",
     "Mercosur: Milei takes the bloc's presidency amid tensions (BA Times)",
     "Colombia: three arrested over bombings of media outlets (Al Jazeera)",
-    "Kamchatka: Shiveluch volcano hurls ash 10 km high (Times Now)",
+    "Ukraine: all-day power cuts enforced after grid strikes (Ukrenergo)",
     "Arizona: TSMC pledges another $100bn in the US (SCMP)",
-    "Stavropol: Kyiv hit Nevinnomyssk Azot plant (General Staff)",
+    "Beijing: Tesla launches supervised FSD in China (UDN)",
     "Space: Falcon 9 to launch NROL-132 tonight (Launch Library 2)",
-    "Pokrovsk: Kyiv says troops hold north of city (General Staff)",
+    "Washington: Trump says Putin is not expected at the Florida G20 (AP)",
 ]
 TIMELINE = [("OVERNIGHT", "F-16 down near Hormuz"), ("MORNING", "Gambia goes to the polls"),
             ("MIDDAY", "Doha Forum opens in Qatar"), ("AFTERNOON", "Charles unveils AI principles"),
             ("EVENING", "Execution at Fort Hood, 19:00 UTC"), ("TONIGHT", "Falcon 9 launch window opens")]
 N_STORIES = len(LEADS) + len(MEDS) + len(BRIEFS)
-REGIONS, SOURCES, FIELDS = 10, 30, 14
+REGIONS, SOURCES, FIELDS = 10, 29, 14
 
 # ---------------------------------------------------------------- scenes
 def waves(x, y, w_, c=(255, 255, 255)):
@@ -244,9 +236,9 @@ def med_icon(kind, x, y):
             ang = -math.pi / 2 + i * math.pi / 5; r = 11 if i % 2 == 0 else 4.5
             pts.append((x + r * math.cos(ang), y + r * math.sin(ang)))
         d.polygon(pts, fill=GOLD)
-    elif kind == 1:  # lightning bolt (power cuts card)
-        d.polygon([(x + 3, y - 12), (x + 9, y - 1), (x + 4, y - 1),
-                   (x + 7, y + 11), (x - 4, y - 1), (x + 1, y - 1)], fill=GOLD)
+    elif kind == 1:  # volcano triangle
+        d.polygon([(x - 12, y + 9), (x, y - 11), (x + 12, y + 9)], fill=BROWN)
+        d.ellipse([x - 4, y - 15, x + 4, y - 8], fill=(150, 148, 146))
     elif kind == 2:  # clock
         d.ellipse([x - 11, y - 11, x + 11, y + 11], outline=NAVY, width=2)
         d.line([x, y, x, y - 7], fill=NAVY, width=2); d.line([x, y, x + 5, y + 2], fill=NAVY, width=2)
@@ -323,7 +315,7 @@ for n, (px, py) in PINS.items():
 dy = my + MAPH + 12
 d.rectangle([M, dy, M + MAPW, dy + 128], fill=(250, 238, 226), outline=RED)
 text(M + 8, dy + 6, "DATE CHECK - NOT 5 DECEMBER NEWS", SANS_B(9.5), RED)
-block(M + 8, dy + 22, "Sarov blast was 3 Dec (reported 4th) · Papua's toll of 62 was announced on 4 Dec · the RBI's rate hike was 4 Dec · WMO El Nino warning (4 Dec) · Channel crossing death (4 Dec) · US jobs -6,000 was 4 December's story · Bitcoin under $50,000 was 4 Dec · Kim's China visit itself ran 1-3 Dec.", SANS(9), MAPW - 16, 12.5, INK)
+block(M + 8, dy + 22, "Sarov blast was 3 Dec (reported 4th) · Papua's toll of 62 was announced on 4 Dec · the RBI's rate hike was 4 Dec · WMO El Nino warning (4 Dec) · Channel crossing death (4 Dec) · US jobs -6,000 was 4 December's story · Kim's China visit itself ran 1-3 Dec.", SANS(9), MAPW - 16, 12.5, INK)
 
 bx = M + MAPW + 18
 text(bx, boty, "AND ALSO - THE REST OF SATURDAY", SANS_B(11), NAVY)
